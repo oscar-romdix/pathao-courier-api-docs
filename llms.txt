@@ -1,0 +1,15 @@
+# Pathao Courier Merchant Developer API Documentation
+
+> Complete REST API and Webhook Integration reference for Pathao Courier Merchant Panel (`https://merchant.pathao.com/courier/developer-api`).
+
+## Plaintext & Machine-Readable Documentation
+- [Full Markdown Documentation](./pathao-courier-developer-api.md): Complete verbatim reference (auth, base URLs, 11 endpoints, 24 webhook events)
+- [Full Plaintext (llms-full.txt)](./llms-full.txt): Complete single-file documentation optimized for LLM ingestion
+- [HTML Documentation](./index.html): Static HTML single-page documentation
+
+## Summary
+- **Auth:** OAuth 2.0 Password & Refresh Token grant (`/aladdin/api/v1/issue-token`)
+- **Sandbox Base URL:** `https://courier-api-sandbox.pathao.com`
+- **Production Base URL:** `https://api-hermes.pathao.com`
+- **Endpoints:** 11 REST endpoints (Auth, Stores, Orders, Bulk Orders, Order Info, Cities, Zones, Areas, Price Calculation)
+- **Webhooks:** Verification handshake (`webhook_integration`, HTTP 202 + `X-Pathao-Merchant-Webhook-Integration-Secret`) and 24 delivery/store events

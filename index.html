@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pathao Courier Merchant Developer API Documentation</title>
+  <meta name="description" content="Complete Pathao Courier Merchant Developer API & Webhook Integration documentation in static HTML and plain Markdown for developers and AI assistants.">
+  <link rel="alternate" type="text/markdown" title="Raw Markdown" href="./pathao-courier-developer-api.md">
+  <link rel="alternate" type="text/plain" title="LLMs Full Text" href="./llms-full.txt">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-code: #0f172a;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #e11d48;
+      --accent-soft: #fff1f2;
+      --link: #0369a1;
+      --post-bg: #dcfce7;
+      --post-fg: #166534;
+      --get-bg: #dbeafe;
+      --get-fg: #1e40af;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-subtle: #111827;
+      --bg-code: #020617;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --accent: #fb7185;
+      --accent-soft: #2a121b;
+      --link: #38bdf8;
+      --post-bg: #052e16;
+      --post-fg: #86efac;
+      --get-bg: #172554;
+      --get-fg: #93c5fd;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15.5px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1.25rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+    .sidebar {
+      position: sticky;
+      top: 57px;
+      height: calc(100vh - 57px);
+      overflow-y: auto;
+      padding: 1.25rem 1rem;
+      border-right: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+    .nav-group-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 1rem 0 0.45rem;
+    }
+    .nav-group-title:first-child { margin-top: 0; }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-link:hover { background: var(--border); }
+    .badge {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.1rem 0.38rem;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .badge.post { background: var(--post-bg); color: var(--post-fg); }
+    .badge.get { background: var(--get-bg); color: var(--get-fg); }
+    main {
+      padding: 2rem 2.5rem 4rem;
+      min-width: 0;
+    }
+    .ai-banner {
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      font-size: 0.9rem;
+    }
+    .ai-banner code { font-size: 0.85em; }
+    h1, h2, h3, h4 {
+      scroll-margin-top: 72px;
+      line-height: 1.3;
+    }
+    h1 { font-size: 1.9rem; margin-top: 0; }
+    h2 {
+      font-size: 1.45rem;
+      margin-top: 2.5rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 { font-size: 1.2rem; margin-top: 2rem; }
+    h4 { font-size: 1.02rem; margin-top: 1.4rem; }
+    a { color: var(--link); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+    blockquote {
+      margin: 1rem 0;
+      padding: 0.65rem 1rem;
+      border-left: 3px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: 0 6px 6px 0;
+    }
+    blockquote p { margin: 0.25rem 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.32rem;
+      border-radius: 4px;
+    }
+    .code-block {
+      margin: 0.9rem 0 1.25rem;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+      background: var(--bg-code);
+    }
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.35rem 0.75rem;
+      background: #1e293b;
+      color: #cbd5e1;
+      font-size: 0.75rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .copy-btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 0;
+      border-radius: 4px;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #475569; }
+    pre {
+      margin: 0;
+      padding: 0.9rem 1rem;
+      overflow-x: auto;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+    pre code {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.9rem 0 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+    th, td {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-subtle);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    ul li.nested { margin-left: 1.35rem; list-style-type: circle; }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+      main { padding: 1.25rem 1rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#pathao-courier-merchant-developer-api-documentation">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Pathao Courier Merchant API</span>
+    </a>
+    <div class="top-actions">
+      <a class="btn" href="./pathao-courier-developer-api.md">Raw Markdown (.md)</a>
+      <a class="btn" href="./llms.txt">llms.txt</a>
+      <a class="btn" href="./llms-full.txt">llms-full.txt</a>
+      <button type="button" class="btn btn-primary" id="copyAllBtn" onclick="copyAllMarkdown()">Copy All Markdown</button>
+      <button type="button" class="btn" onclick="toggleTheme()">Theme</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Documentation Navigation">
+      <div class="nav-group-title">Getting Started</div>
+      <a class="nav-link" href="#overview">Overview</a>
+      <a class="nav-link" href="#environments--credentials">Environments &amp; Credentials</a>
+      <a class="nav-link" href="#endpoints-quick-reference">Quick Reference</a>
+
+      <div class="nav-group-title">API Endpoints (11)</div>
+      <a class="nav-link" href="#1-issue-an-access-token"><span class="badge post">POST</span><span>1. Issue Access Token</span></a>
+          <a class="nav-link" href="#2-issue-an-access-token-from-refresh-token"><span class="badge post">POST</span><span>2. Refresh Token</span></a>
+          <a class="nav-link" href="#3-create-a-new-store"><span class="badge post">POST</span><span>3. Create Store</span></a>
+          <a class="nav-link" href="#4-create-a-new-order"><span class="badge post">POST</span><span>4. Create Order</span></a>
+          <a class="nav-link" href="#5-create-a-bulk-order"><span class="badge post">POST</span><span>5. Create Bulk Order</span></a>
+          <a class="nav-link" href="#6-get-order-short-info"><span class="badge get">GET</span><span>6. Order Short Info</span></a>
+          <a class="nav-link" href="#7-get-list-of-cities"><span class="badge get">GET</span><span>7. List of Cities</span></a>
+          <a class="nav-link" href="#8-get-zones-inside-a-particular-city"><span class="badge get">GET</span><span>8. City Zones</span></a>
+          <a class="nav-link" href="#9-get-areas-inside-a-particular-zone"><span class="badge get">GET</span><span>9. Zone Areas</span></a>
+          <a class="nav-link" href="#10-price-calculation-api"><span class="badge post">POST</span><span>10. Price Calculation</span></a>
+          <a class="nav-link" href="#11-get-merchant-store-info"><span class="badge get">GET</span><span>11. Merchant Store Info</span></a>
+
+      <div class="nav-group-title">Webhooks &amp; Plugins</div>
+      <a class="nav-link" href="#webhook-integration">Webhook Integration</a>
+      <a class="nav-link" href="#webhook-headers">Webhook Headers</a>
+      <a class="nav-link" href="#webhook-events--sample-payloads-all-24-events">All 24 Webhook Events</a>
+      <a class="nav-link" href="#plugins-and-tools">Plugins &amp; Tools</a>
+    </aside>
+
+    <main>
+      <div class="ai-banner">
+        <strong>AI &amp; Crawler Friendly:</strong> All documentation below is rendered in plain static HTML (no JavaScript required). Plaintext endpoints are also available at <a href="./pathao-courier-developer-api.md"><code>/pathao-courier-developer-api.md</code></a>, <a href="./llms.txt"><code>/llms.txt</code></a>, and <a href="./llms-full.txt"><code>/llms-full.txt</code></a>.
+      </div>
+      <h1 id="pathao-courier-merchant-developer-api-documentation">Pathao Courier Merchant Developer API Documentation</h1>
+<blockquote><p><strong>Source:</strong> <code>https://merchant.pathao.com/courier/developer-api</code></p><p><strong>Extracted:</strong> 2026-11-27</p></blockquote>
+<hr>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#environments--credentials">Environments &amp; Credentials</a></li>
+<li class="nested"><a href="#merchant-api-credentials-live">Merchant API Credentials (Live)</a></li>
+<li class="nested"><a href="#sandbox--test-environment-credentials">Sandbox / Test Environment Credentials</a></li>
+<li class="nested"><a href="#production--live-environment">Production / Live Environment</a></li>
+<li><a href="#endpoints-quick-reference">Endpoints Quick Reference</a></li>
+<li><a href="#api-endpoints">API Endpoints</a></li>
+<li class="nested"><a href="#1-issue-an-access-token">1. Issue an Access Token</a></li>
+<li class="nested"><a href="#2-issue-an-access-token-from-refresh-token">2. Issue an Access Token from Refresh Token</a></li>
+<li class="nested"><a href="#3-create-a-new-store">3. Create a New Store</a></li>
+<li class="nested"><a href="#4-create-a-new-order">4. Create a New Order</a></li>
+<li class="nested"><a href="#5-create-a-bulk-order">5. Create a Bulk Order</a></li>
+<li class="nested"><a href="#6-get-order-short-info">6. Get Order Short Info</a></li>
+<li class="nested"><a href="#7-get-list-of-cities">7. Get List of Cities</a></li>
+<li class="nested"><a href="#8-get-zones-inside-a-particular-city">8. Get Zones Inside a Particular City</a></li>
+<li class="nested"><a href="#9-get-areas-inside-a-particular-zone">9. Get Areas Inside a Particular Zone</a></li>
+<li class="nested"><a href="#10-price-calculation-api">10. Price Calculation API</a></li>
+<li class="nested"><a href="#11-get-merchant-store-info">11. Get Merchant Store Info</a></li>
+<li><a href="#webhook-integration">Webhook Integration</a></li>
+<li class="nested"><a href="#setup--verification-requirements">Setup &amp; Verification Requirements</a></li>
+<li class="nested"><a href="#webhook-configuration-form-fields">Webhook Configuration Form Fields</a></li>
+<li class="nested"><a href="#webhook-headers">Webhook Headers</a></li>
+<li class="nested"><a href="#event-validation-rules">Event Validation Rules</a></li>
+<li class="nested"><a href="#webhook-events--sample-payloads-all-24-events">Webhook Events &amp; Sample Payloads (All 24 Events)</a></li>
+<li><a href="#plugins-and-tools">Plugins and Tools</a></li>
+</ul>
+<hr>
+<h2 id="overview">Overview</h2>
+<p>Pathao API uses <strong>OAuth 2.0</strong>. The basic integration flow involves two main steps:</p>
+<ol>
+<li>Send a request to issue an access token and store it in your database (or another persistent store) for future use.</li>
+<li>Use the saved access token in the <code>Authorization: Bearer {{access_token}}</code> header for subsequent requests (such as creating orders, checking prices, or fetching locations).</li>
+</ol>
+<p>Sandbox/Test Environment credentials are provided for development and testing. For Production/Live integration, use your Live Credentials from the <strong>Merchant API Credentials</strong> section in the Merchant Panel.</p>
+<hr>
+<h2 id="environments--credentials">Environments &amp; Credentials</h2>
+<h3 id="merchant-api-credentials-live">Merchant API Credentials (Live)</h3>
+<p>Available in the Pathao Merchant Panel under <strong>Developer's API → Merchant API Credentials</strong>:</p>
+<ul>
+<li><strong>Client ID:</strong> <em>(Merchant-specific; copy from your Merchant Panel)</em></li>
+<li><strong>Client Secret:</strong> <em>(Merchant-specific; copy from your Merchant Panel)</em></li>
+</ul>
+<h3 id="sandbox--test-environment-credentials">Sandbox / Test Environment Credentials</h3>
+<div class="table-wrap"><table><thead><tr><th>Field name</th><th>Value</th></tr></thead><tbody><tr><td><code>base_url</code></td><td><code>https://courier-api-sandbox.pathao.com</code></td></tr><tr><td><code>client_id</code></td><td><code>7N1aMJQbWm</code></td></tr><tr><td><code>client_secret</code></td><td><code>wRcaibZkUdSNz2EI9ZyuXLlNrnAv0TdPUPXMnD39</code></td></tr><tr><td><code>username</code></td><td><code>test@pathao.com</code></td></tr><tr><td><code>password</code></td><td><code>lovePathao</code></td></tr><tr><td><code>grant_type</code></td><td><code>password</code></td></tr></tbody></table></div>
+<h3 id="production--live-environment">Production / Live Environment</h3>
+<div class="table-wrap"><table><thead><tr><th>Field name</th><th>Description</th></tr></thead><tbody><tr><td><code>base_url</code></td><td><code>https://api-hermes.pathao.com</code></td></tr><tr><td><code>client_id</code></td><td>Copy <code>client_id</code> from the Merchant API Credentials section in the Merchant Panel.</td></tr><tr><td><code>client_secret</code></td><td>Copy <code>client_secret</code> from the Merchant API Credentials section in the Merchant Panel.</td></tr></tbody></table></div>
+<hr>
+<h2 id="endpoints-quick-reference">Endpoints Quick Reference</h2>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Name</th><th>Method</th><th>Path</th><th>Auth Required</th></tr></thead><tbody><tr><td>1</td><td>Issue an Access Token</td><td><code>POST</code></td><td><code>/aladdin/api/v1/issue-token</code></td><td>No</td></tr><tr><td>2</td><td>Issue an Access Token from Refresh Token</td><td><code>POST</code></td><td><code>/aladdin/api/v1/issue-token</code></td><td>No</td></tr><tr><td>3</td><td>Create a New Store</td><td><code>POST</code></td><td><code>/aladdin/api/v1/stores</code></td><td>Bearer Token</td></tr><tr><td>4</td><td>Create a New Order</td><td><code>POST</code></td><td><code>/aladdin/api/v1/orders</code></td><td>Bearer Token</td></tr><tr><td>5</td><td>Create a Bulk Order</td><td><code>POST</code></td><td><code>/aladdin/api/v1/orders/bulk</code></td><td>Bearer Token</td></tr><tr><td>6</td><td>Get Order Short Info</td><td><code>GET</code></td><td><code>/aladdin/api/v1/orders/{{consignment_id}}/info</code></td><td>Bearer Token</td></tr><tr><td>7</td><td>Get List of Cities</td><td><code>GET</code></td><td><code>/aladdin/api/v1/city-list</code></td><td>Bearer Token</td></tr><tr><td>8</td><td>Get zones inside a particular city</td><td><code>GET</code></td><td><code>/aladdin/api/v1/cities/{{city_id}}/zone-list</code></td><td>Bearer Token</td></tr><tr><td>9</td><td>Get areas inside a particular zone</td><td><code>GET</code></td><td><code>/aladdin/api/v1/zones/{{zone_id}}/area-list</code></td><td>Bearer Token</td></tr><tr><td>10</td><td>Price Calculation Api</td><td><code>POST</code></td><td><code>/aladdin/api/v1/merchant/price-plan</code></td><td>Bearer Token</td></tr><tr><td>11</td><td>Get Merchant Store Info</td><td><code>GET</code></td><td><code>/aladdin/api/v1/stores</code></td><td>Bearer Token</td></tr></tbody></table></div>
+<hr>
+<h2 id="api-endpoints">API Endpoints</h2>
+<h3 id="1-issue-an-access-token">1. Issue an Access Token</h3>
+<ul>
+<li><strong>Method:</strong> <code>POST</code></li>
+<li><strong>Endpoint:</strong> <code>/aladdin/api/v1/issue-token</code></li>
+<li><strong>Description:</strong> For any kind of access to the Pathao Courier Merchant API, you need to issue an access token first. This token will be used to authenticate your API requests.</li>
+</ul>
+<p><strong>Sample Request (cURL)</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">curl --location '{{base_url}}/aladdin/api/v1/issue-token' \
+  --header 'Content-Type: application/json' \
+  --data-raw '{
+   &quot;client_id&quot;: &quot;{{client_id}}&quot;,
+   &quot;client_secret&quot;: &quot;{{client_secret}}&quot;,
+   &quot;grant_type&quot;: &quot;password&quot;,
+   &quot;username&quot;: &quot;{{your_email}}&quot;,
+   &quot;password&quot;: &quot;{{your_password}}&quot;
+  }'</code></pre></div>
+<p><strong>Request Parameters</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Field name</th><th>Field type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>client_id</code></td><td>string</td><td>Yes</td><td>Test/Production environment Client Id.</td></tr><tr><td><code>client_secret</code></td><td>string</td><td>Yes</td><td>Test/Production environment Client Secret.</td></tr><tr><td><code>grant_type</code></td><td>string</td><td>Yes</td><td>Must use grant type <code>password</code> for issue token api.</td></tr><tr><td><code>username</code></td><td>string</td><td>Yes</td><td>Test environment/your login email address.</td></tr><tr><td><code>password</code></td><td>string</td><td>Yes</td><td>Test environment/your login password.</td></tr></tbody></table></div>
+<p>**Success Response: Status Code <code>200</code>**</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;token_type&quot;: &quot;Bearer&quot;,
+  &quot;expires_in&quot;: 432000,
+  &quot;access_token&quot;: &quot;ISSUED_ACCESS_TOKEN&quot;,
+  &quot;refresh_token&quot;: &quot;ISSUED_REFRESH_TOKEN&quot;
+}</code></pre></div>
+<p><strong>Response Data</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Field name</th><th>Field type</th><th>Optional</th><th>Description</th></tr></thead><tbody><tr><td><code>token_type</code></td><td>string</td><td>No</td><td>It will always be <code>Bearer</code>.</td></tr><tr><td><code>expires_in</code></td><td>integer</td><td>No</td><td>Token expiry time in seconds.</td></tr><tr><td><code>access_token</code></td><td>string</td><td>No</td><td>Your Authenticated token for making API calls.</td></tr><tr><td><code>refresh_token</code></td><td>string</td><td>No</td><td>Your refresh token for regenerating access token.</td></tr></tbody></table></div>
+<hr>
+<h3 id="2-issue-an-access-token-from-refresh-token">2. Issue an Access Token from Refresh Token</h3>
+<ul>
+<li><strong>Method:</strong> <code>POST</code></li>
+<li><strong>Endpoint:</strong> <code>/aladdin/api/v1/issue-token</code></li>
+<li><strong>Description:</strong> In order to generate a new access token, you can use the refresh token to obtain a new access token.</li>
+</ul>
+<p><strong>Sample Request (cURL)</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">curl --location '{{base_url}}/aladdin/api/v1/issue-token' \
+  --header 'Content-Type: application/json' \
+  --data '{
+   &quot;client_id&quot;: &quot;{{your_client_id}}&quot;,
+   &quot;client_secret&quot;: &quot;{{client_secret}}&quot;,
+   &quot;grant_type&quot;: &quot;refresh_token&quot;,
+   &quot;refresh_token&quot;: &quot;ISSUED_REFRESH_TOKEN&quot;
+  }'</code></pre></div>
+<p><strong>Request Parameters</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Field name</th><th>Field type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>client_id</code></td><td>string</td><td>Yes</td><td>Your Client Id generated by Pathao Courier.</td></tr><tr><td><code>client_secret</code></td><td>string</td><td>Yes</td><td>Your Client Secret generated by Pathao Courier.</td></tr><tr><td><code>grant_type</code></td><td>string</td><td>Yes</td><td>Must use grant type <code>refresh_token</code> for refresh token api.</td></tr><tr><td><code>refresh_token</code></td><td>string</td><td>Yes</td><td>Provide your refresh token in order to generate <code>access_token</code>.</td></tr></tbody></table></div>
+<p>**Success Response: Status Code <code>200</code>**</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;token_type&quot;: &quot;Bearer&quot;,
+  &quot;expires_in&quot;: 432000,
+  &quot;access_token&quot;: &quot;ISSUED_ACCESS_TOKEN&quot;,
+  &quot;refresh_token&quot;: &quot;ISSUED_REFRESH_TOKEN&quot;
+}</code></pre></div>
+<p><strong>Response Data</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Field name</th><th>Field type</th><th>Optional</th><th>Description</th></tr></thead><tbody><tr><td><code>token_type</code></td><td>string</td><td>No</td><td>Your access token type.</td></tr><tr><td><code>expires_in</code></td><td>integer</td><td>No</td><td>Token expiry time in seconds.</td></tr><tr><td><code>access_token</code></td><td>string</td><td>No</td><td>Your Authenticated token for making API calls.</td></tr><tr><td><code>refresh_token</code></td><td>string</td><td>No</td><td>Your refresh token for regenerating access token.</td></tr></tbody></table></div>
+<hr>
+<h3 id="3-create-a-new-store">3. Create a New Store</h3>
+<ul>
+<li><strong>Method:</strong> <code>POST</code></li>
+<li><strong>Endpoint:</strong> <code>/aladdin/api/v1/stores</code></li>
+<li><strong>Description:</strong> To create a Store in Pathao Courier Merchant API, you need to provide the required information. The API will return a success response with the created store details.</li>
+</ul>
+<p><strong>Sample Request (cURL)</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">curl --location '{{base_url}}/aladdin/api/v1/stores' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{access_token}}' \
+  --data '{
+   &quot;name&quot;: &quot;Demo Store&quot;,
+   &quot;contact_name&quot;: &quot;Test Merchant&quot;,
+   &quot;contact_number&quot;: &quot;017XXXXXXXX&quot;,
+   &quot;secondary_contact&quot;: &quot;015XXXXXXXX&quot;,
+   &quot;otp_number&quot;: &quot;017XXXXXXXX&quot;,
+   &quot;address&quot;: &quot;House 123, Road 4, Sector 10, Uttara, Dhaka-1230, Bangladesh&quot;,
+   &quot;city_id&quot;: {{city_id}},
+   &quot;zone_id&quot;: {{zone_id}},
+   &quot;area_id&quot;: {{area_id}}
+  }'</code></pre></div>
+<p><strong>Request Parameters</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Field name</th><th>Field type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code></td><td>string</td><td>Yes</td><td>Name of the store. Store name length should be between <code>3</code> to <code>50</code> characters.</td></tr><tr><td><code>contact_name</code></td><td>string</td><td>Yes</td><td>Contact person of the store needed for issue-related communication. Contact person name length should be between <code>3</code> to <code>50</code> characters.</td></tr><tr><td><code>contact_number</code></td><td>string</td><td>Yes</td><td>Store contact person phone number. Contact number length should be <code>11</code> characters.</td></tr><tr><td><code>secondary_contact</code></td><td>string</td><td>No</td><td>Store contact person secondary phone number. Secondary contact number length should be <code>11</code> characters. This field is optional.</td></tr><tr><td><code>otp_number</code></td><td>string</td><td>No</td><td>OTP for orders from this store will be sent to this number.</td></tr><tr><td><code>address</code></td><td>string</td><td>Yes</td><td>Merchant Store address. Address length should be between <code>15</code> to <code>120</code> characters.</td></tr><tr><td><code>city_id</code></td><td>integer</td><td>Yes</td><td>Recipient <code>city_id</code> (store city ID).</td></tr><tr><td><code>zone_id</code></td><td>integer</td><td>Yes</td><td>Recipient <code>zone_id</code> (store zone ID).</td></tr><tr><td><code>area_id</code></td><td>integer</td><td>Yes</td><td>Recipient <code>area_id</code> (store area ID).</td></tr></tbody></table></div>
+<p>**Success Response: Status Code <code>200</code>**</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;message&quot;: &quot;Store created successfully, Please wait one hour for approval.&quot;,
+  &quot;type&quot;: &quot;success&quot;,
+  &quot;code&quot;: 200,
+  &quot;data&quot;: {
+    &quot;store_name&quot;: &quot;Demo Store&quot;
+  }
+}</code></pre></div>
+<p><strong>Response Data</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Field name</th><th>Field type</th><th>Optional</th><th>Description</th></tr></thead><tbody><tr><td><code>store_name</code></td><td>string</td><td>No</td><td>The name of the store that you created.</td></tr></tbody></table></div>
+<hr>
+<h3 id="4-create-a-new-order">4. Create a New Order</h3>
+<ul>
+<li><strong>Method:</strong> <code>POST</code></li>
+<li><strong>Endpoint:</strong> <code>/aladdin/api/v1/orders</code></li>
+<li><strong>Description:</strong> To create a New order in Pathao Courier Merchant API, you need to provide the required information. The API will return a success response with the created order details.</li>
+</ul>
+<p><strong>Sample Request (cURL)</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">curl --location '{{base_url}}/aladdin/api/v1/orders' \
+  --header 'Content-Type: application/json' \
+  --header 'Authorization: Bearer {{access_token}}' \
+  --data '{
+   &quot;store_id&quot;: {{merchant_store_id}},
+   &quot;merchant_order_id&quot;: &quot;{{merchant_order_id}}&quot;,
+   &quot;recipient_name&quot;: &quot;Demo Recipient&quot;,
+   &quot;recipient_phone&quot;: &quot;017XXXXXXXX&quot;,
+   &quot;recipient_address&quot;: &quot;House 123, Road 4, Sector 10, Uttara, Dhaka-1230, Bangladesh&quot;,
+   &quot;delivery_type&quot;: 48,
+   &quot;item_type&quot;: 2,
+   &quot;special_instruction&quot;: &quot;Need to Delivery before 5 PM&quot;,
+   &quot;item_quantity&quot;: 1,
+   &quot;item_weight&quot;: &quot;0.5&quot;,
+   &quot;item_description&quot;: &quot;this is a Cloth item, price- 3000&quot;,
+   &quot;amount_to_collect&quot;: 900
+  }'</code></pre></div>
+<p><strong>Request Parameters</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Field name</th><th>Field type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>store_id</code></td><td>integer</td><td>Yes</td><td><code>store_id</code> is provided by the merchant and not changeable. This store ID will set the pickup location of the order according to the location of the store.</td></tr><tr><td><code>merchant_order_id</code></td><td>string</td><td>No</td><td>Optional parameter, merchant order info/tracking id.</td></tr><tr><td><code>recipient_name</code></td><td>string</td><td>Yes</td><td>Parcel receiver's name. Name length should be between <code>3</code> to <code>100</code> characters.</td></tr><tr><td><code>recipient_phone</code></td><td>string</td><td>Yes</td><td>Parcel receiver's contact number. Recipient phone length should be <code>11</code> characters.</td></tr><tr><td><code>recipient_secondary_phone</code></td><td>string</td><td>No</td><td>Parcel receiver's secondary contact number. Recipient secondary phone length should be <code>11</code> characters. This field is optional.</td></tr><tr><td><code>recipient_address</code></td><td>string</td><td>Yes</td><td>Parcel receiver's full address. Address length should be between <code>10</code> to <code>220</code> characters.</td></tr><tr><td><code>recipient_city</code></td><td>integer</td><td>No</td><td>Parcel receiver's <code>city_id</code>. This is an optional parameter, so do not send a <code>null</code> value. If not included in the request payload, Pathao's system will populate it automatically based on the <code>recipient_address</code> provided.</td></tr><tr><td><code>recipient_zone</code></td><td>integer</td><td>No</td><td>Parcel receiver's <code>zone_id</code>. This is an optional parameter, so do not send a <code>null</code> value. If not included in the request payload, Pathao's system will populate it automatically based on the <code>recipient_address</code> provided.</td></tr><tr><td><code>recipient_area</code></td><td>integer</td><td>No</td><td>Parcel receiver's <code>area_id</code>. This is an optional parameter. If not included in the request payload, Pathao's system will populate it automatically based on the <code>recipient_address</code> provided.</td></tr><tr><td><code>delivery_type</code></td><td>integer</td><td>Yes</td><td><code>48</code> for Normal Delivery, <code>12</code> for On Demand Delivery.</td></tr><tr><td><code>item_type</code></td><td>integer</td><td>Yes</td><td><code>1</code> for Document, <code>2</code> for Parcel.</td></tr><tr><td><code>special_instruction</code></td><td>string</td><td>No</td><td>Any special instruction you may want to provide.</td></tr><tr><td><code>item_quantity</code></td><td>integer</td><td>Yes</td><td>Quantity of your parcels.</td></tr><tr><td><code>item_weight</code></td><td>float</td><td>Yes</td><td>Minimum <code>0.5</code> KG to Maximum <code>10</code> kg. Weight of your parcel in kg.</td></tr><tr><td><code>item_description</code></td><td>string</td><td>No</td><td>Description of your parcel.</td></tr><tr><td><code>amount_to_collect</code></td><td>integer</td><td>Yes</td><td>Recipient Payable Amount (collectible COD amount from the customer). Default should be <code>0</code> in case of NON Cash-On-Delivery (COD).</td></tr></tbody></table></div>
+<p>**Success Response: Status Code <code>200</code>**</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;message&quot;: &quot;Order Created Successfully&quot;,
+  &quot;type&quot;: &quot;success&quot;,
+  &quot;code&quot;: 200,
+  &quot;data&quot;: {
+    &quot;consignment_id&quot;: &quot;{{ORDER_CONSIGNMENT_ID}}&quot;,
+    &quot;merchant_order_id&quot;: &quot;{{merchant_order_id}}&quot;,
+    &quot;order_status&quot;: &quot;Pending&quot;,
+    &quot;delivery_fee&quot;: 80
+  }
+}</code></pre></div>
+<p><strong>Response Data</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Field name</th><th>Field type</th><th>Optional</th><th>Description</th></tr></thead><tbody><tr><td><code>consignment_id</code></td><td>string</td><td>No</td><td>A unique identifier for the consignment.</td></tr><tr><td><code>merchant_order_id</code></td><td>string</td><td>Yes</td><td>The order id you provided to keep track of your order.</td></tr><tr><td><code>order_status</code></td><td>string</td><td>No</td><td>Your current order status.</td></tr><tr><td><code>delivery_fee</code></td><td>number</td><td>No</td><td>Your parcel delivery fee.</td></tr></tbody></table></div>
+<hr>
+<h3 id="5-create-a-bulk-order">5. Create a Bulk Order</h3>
+<ul>
+<li><strong>Method:</strong> <code>POST</code></li>
+<li><strong>Endpoint:</strong> <code>/aladdin/api/v1/orders/bulk</code></li>
+<li><strong>Description:</strong> To create multiple orders at a time in Pathao Courier Merchant API, provide an array of order objects. The API will return an accepted status for asynchronous bulk creation.</li>
+</ul>
+<p><strong>Sample Request (cURL)</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">curl --location '{{base_url}}/aladdin/api/v1/orders/bulk' \
+  --header 'Content-Type: application/json; charset=UTF-8' \
+  --header 'Authorization: Bearer {{access_token}}' \
+  --data '{
+    &quot;orders&quot;: [
+     {
+      &quot;store_id&quot;: {{merchant_store_id}},
+      &quot;merchant_order_id&quot;: &quot;{{merchant_order_id}}&quot;,
+      &quot;recipient_name&quot;: &quot;Demo Recipient One&quot;,
+      &quot;recipient_phone&quot;: &quot;017XXXXXXXX&quot;,
+      &quot;recipient_address&quot;: &quot;House 123, Road 4, Sector 10, Uttara, Dhaka-1230, Bangladesh&quot;,
+      &quot;delivery_type&quot;: 48,
+      &quot;item_type&quot;: 2,
+      &quot;special_instruction&quot;: &quot;Do not put water&quot;,
+      &quot;item_quantity&quot;: 2,
+      &quot;item_weight&quot;: &quot;0.5&quot;,
+      &quot;amount_to_collect&quot;: 100,
+      &quot;item_description&quot;: &quot;This is a Cloth item, price- 3000&quot;
+     },
+     {
+      &quot;store_id&quot;: {{merchant_store_id}},
+      &quot;merchant_order_id&quot;: &quot;{{merchant_order_id}}&quot;,
+      &quot;recipient_name&quot;: &quot;Demo Recipient Two&quot;,
+      &quot;recipient_phone&quot;: &quot;015XXXXXXXX&quot;,
+      &quot;recipient_address&quot;: &quot;House 3, Road 14, Dhanmondi, Dhaka-1205, Bangladesh&quot;,
+      &quot;delivery_type&quot;: 48,
+      &quot;item_type&quot;: 2,
+      &quot;special_instruction&quot;: &quot;Deliver before 5 pm&quot;,
+      &quot;item_quantity&quot;: 1,
+      &quot;item_weight&quot;: &quot;0.5&quot;,
+      &quot;amount_to_collect&quot;: 200,
+      &quot;item_description&quot;: &quot;Food Item, Price 1000&quot;
+     }
+    ]
+   }'</code></pre></div>
+<p><strong>Request Parameters</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Field name</th><th>Field type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>orders</code></td><td>array of order objects</td><td>Yes</td><td>An array of order objects to send within the request body.</td></tr></tbody></table></div>
+<p><strong>Order Object Fields</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Field name</th><th>Field type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>store_id</code></td><td>integer</td><td>Yes</td><td><code>store_id</code> is provided by the merchant and not changeable. This store ID will set the pickup location of the order according to the location of the store.</td></tr><tr><td><code>merchant_order_id</code></td><td>string</td><td>No</td><td>Optional parameter, merchant order info/tracking id.</td></tr><tr><td><code>recipient_name</code></td><td>string</td><td>Yes</td><td>Parcel receiver's name. Name length should be between <code>3</code> to <code>100</code> characters.</td></tr><tr><td><code>recipient_phone</code></td><td>string</td><td>Yes</td><td>Parcel receiver's contact number. Recipient phone length should be <code>11</code> characters.</td></tr><tr><td><code>recipient_secondary_phone</code></td><td>string</td><td>No</td><td>Parcel receiver's secondary contact number. Recipient secondary phone length should be <code>11</code> characters. This field is optional.</td></tr><tr><td><code>recipient_address</code></td><td>string</td><td>Yes</td><td>Parcel receiver's full address. Address length should be between <code>10</code> to <code>220</code> characters.</td></tr><tr><td><code>recipient_city</code></td><td>integer</td><td>No</td><td>Parcel receiver's <code>city_id</code>. Optional; do not send <code>null</code>. Auto-populated from <code>recipient_address</code> if omitted.</td></tr><tr><td><code>recipient_zone</code></td><td>integer</td><td>No</td><td>Parcel receiver's <code>zone_id</code>. Optional; do not send <code>null</code>. Auto-populated from <code>recipient_address</code> if omitted.</td></tr><tr><td><code>recipient_area</code></td><td>integer</td><td>No</td><td>Parcel receiver's <code>area_id</code>. Optional. Auto-populated from <code>recipient_address</code> if omitted.</td></tr><tr><td><code>delivery_type</code></td><td>integer</td><td>Yes</td><td><code>48</code> for Normal Delivery, <code>12</code> for On Demand Delivery.</td></tr><tr><td><code>item_type</code></td><td>integer</td><td>Yes</td><td><code>1</code> for Document, <code>2</code> for Parcel.</td></tr><tr><td><code>special_instruction</code></td><td>string</td><td>No</td><td>Any special instruction you may want to provide.</td></tr><tr><td><code>item_quantity</code></td><td>integer</td><td>Yes</td><td>Quantity of your parcels.</td></tr><tr><td><code>item_weight</code></td><td>float</td><td>Yes</td><td>Minimum <code>0.5</code> KG to Maximum <code>10</code> kg. Weight of your parcel in kg.</td></tr><tr><td><code>item_description</code></td><td>string</td><td>No</td><td>Description of your parcel.</td></tr><tr><td><code>amount_to_collect</code></td><td>integer</td><td>Yes</td><td>Recipient Payable Amount (collectible COD amount from the customer). Default should be <code>0</code> in case of NON Cash-On-Delivery (COD).</td></tr></tbody></table></div>
+<p>**Success Response: Status Code <code>202</code>**</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;message&quot;: &quot;Your bulk order creation request is accepted,&lt;br&gt; please wait some time to complete order creation.&quot;,
+  &quot;type&quot;: &quot;success&quot;,
+  &quot;code&quot;: 202,
+  &quot;data&quot;: true
+}</code></pre></div>
+<p><strong>Response Data</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Field name</th><th>Field type</th><th>Optional</th><th>Description</th></tr></thead><tbody><tr><td><code>code</code></td><td>integer</td><td>No</td><td>HTTP response code for bulk order creation.</td></tr><tr><td><code>data</code></td><td>boolean</td><td>Yes</td><td><code>true</code> if bulk order creation is accepted.</td></tr></tbody></table></div>
+<hr>
+<h3 id="6-get-order-short-info">6. Get Order Short Info</h3>
+<ul>
+<li><strong>Method:</strong> <code>GET</code></li>
+<li><strong>Endpoint:</strong> <code>/aladdin/api/v1/orders/{{consignment_id}}/info</code></li>
+<li><strong>Description:</strong> Get a short summary of your specific order.</li>
+</ul>
+<p><strong>Sample Request (cURL)</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">curl --location '{{base_url}}/aladdin/api/v1/orders/{{consignment_id}}/info' \
+  --header 'Authorization: Bearer {{access_token}}' \
+  --data ''</code></pre></div>
+<p><strong>Request Parameters (Path)</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Field name</th><th>Field type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>consignment_id</code></td><td>string</td><td>Yes</td><td>Unique ID used to identify the consignment.</td></tr></tbody></table></div>
+<p>**Success Response: Status Code <code>200</code>**</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;message&quot;: &quot;Order info&quot;,
+  &quot;type&quot;: &quot;success&quot;,
+  &quot;code&quot;: 200,
+  &quot;data&quot;: {
+    &quot;consignment_id&quot;: &quot;{{consignment_id}}&quot;,
+    &quot;merchant_order_id&quot;: &quot;{{merchant_order_id}}&quot;,
+    &quot;order_status&quot;: &quot;Pending&quot;,
+    &quot;order_status_slug&quot;: &quot;Pending&quot;,
+    &quot;updated_at&quot;: &quot;2024-11-20 15:11:40&quot;,
+    &quot;invoice_id&quot;: null
+  }
+}</code></pre></div>
+<p><strong>Response Data</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Field name</th><th>Field type</th><th>Optional</th><th>Description</th></tr></thead><tbody><tr><td><code>consignment_id</code></td><td>string</td><td>No</td><td>A unique identifier for the consignment.</td></tr><tr><td><code>merchant_order_id</code></td><td>string</td><td>Yes</td><td>The order id you provided.</td></tr><tr><td><code>order_status_slug</code></td><td>string</td><td>No</td><td>Current status of your order.</td></tr></tbody></table></div>
+<hr>
+<h3 id="7-get-list-of-cities">7. Get List of Cities</h3>
+<ul>
+<li><strong>Method:</strong> <code>GET</code></li>
+<li><strong>Endpoint:</strong> <code>/aladdin/api/v1/city-list</code></li>
+<li><strong>Description:</strong> Get the list of supported cities. *(Note: The Merchant Panel page currently displays <code>&quot;Get a summary of your current stores&quot;</code> under this endpoint as a documentation typo.)*</li>
+</ul>
+<p><strong>Sample Request (cURL)</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">curl --location '{{base_url}}/aladdin/api/v1/city-list' \
+  --header 'Content-Type: application/json; charset=UTF-8' \
+  --header 'Authorization: Bearer {{access_token}}' \
+  --data ''</code></pre></div>
+<p>**Success Response: Status Code <code>200</code>**</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;message&quot;: &quot;City successfully fetched.&quot;,
+  &quot;type&quot;: &quot;success&quot;,
+  &quot;code&quot;: 200,
+  &quot;data&quot;: {
+    &quot;data&quot;: [
+      {
+        &quot;city_id&quot;: 1,
+        &quot;city_name&quot;: &quot;Dhaka&quot;
+      },
+      {
+        &quot;city_id&quot;: 2,
+        &quot;city_name&quot;: &quot;Chittagong&quot;
+      },
+      {
+        &quot;city_id&quot;: 4,
+        &quot;city_name&quot;: &quot;Rajshahi&quot;
+      }
+    ]
+  }
+}</code></pre></div>
+<p><strong>Response Data</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Field name</th><th>Field type</th><th>Optional</th><th>Description</th></tr></thead><tbody><tr><td><code>city_id</code></td><td>integer</td><td>No</td><td>A unique identifier for the city.</td></tr><tr><td><code>city_name</code></td><td>string</td><td>No</td><td>Formal city name.</td></tr></tbody></table></div>
+<hr>
+<h3 id="8-get-zones-inside-a-particular-city">8. Get Zones Inside a Particular City</h3>
+<ul>
+<li><strong>Method:</strong> <code>GET</code></li>
+<li><strong>Endpoint:</strong> <code>/aladdin/api/v1/cities/{{city_id}}/zone-list</code></li>
+<li><strong>Description:</strong> Get List of Zones within a particular City.</li>
+</ul>
+<p><strong>Sample Request (cURL)</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">curl --location '{{base_url}}/aladdin/api/v1/cities/{{city_id}}/zone-list' \
+  --header 'Content-Type: application/json; charset=UTF-8' \
+  --header 'Authorization: Bearer {{access_token}}' \
+  --data ''</code></pre></div>
+<p><strong>Request Parameters (Path)</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Field name</th><th>Field type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>city_id</code></td><td>integer</td><td>Yes</td><td>A unique identifier for the city.</td></tr></tbody></table></div>
+<p>**Success Response: Status Code <code>200</code>**</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;message&quot;: &quot;Zone list fetched.&quot;,
+  &quot;type&quot;: &quot;success&quot;,
+  &quot;code&quot;: 200,
+  &quot;data&quot;: {
+    &quot;data&quot;: [
+      {
+        &quot;zone_id&quot;: 298,
+        &quot;zone_name&quot;: &quot;60 feet&quot;
+      },
+      {
+        &quot;zone_id&quot;: 1070,
+        &quot;zone_name&quot;: &quot;Abdullahpur Uttara&quot;
+      },
+      {
+        &quot;zone_id&quot;: 1066,
+        &quot;zone_name&quot;: &quot;Abul Hotel &quot;
+      }
+    ]
+  }
+}</code></pre></div>
+<p><strong>Response Data</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Field name</th><th>Field type</th><th>Optional</th><th>Description</th></tr></thead><tbody><tr><td><code>zone_id</code></td><td>integer</td><td>No</td><td>A unique identifier for the zone.</td></tr><tr><td><code>zone_name</code></td><td>string</td><td>No</td><td>Formal zone name.</td></tr></tbody></table></div>
+<hr>
+<h3 id="9-get-areas-inside-a-particular-zone">9. Get Areas Inside a Particular Zone</h3>
+<ul>
+<li><strong>Method:</strong> <code>GET</code></li>
+<li><strong>Endpoint:</strong> <code>/aladdin/api/v1/zones/{{zone_id}}/area-list</code></li>
+<li><strong>Description:</strong> Get List of Areas within a particular Zone.</li>
+</ul>
+<p><strong>Sample Request (cURL)</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">curl --location '{{base_url}}/aladdin/api/v1/zones/{{zone_id}}/area-list' \
+  --header 'Content-Type: application/json; charset=UTF-8' \
+  --header 'Authorization: Bearer {{access_token}}' \
+  --data ''</code></pre></div>
+<p><strong>Request Parameters (Path)</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Field name</th><th>Field type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>zone_id</code></td><td>integer</td><td>Yes</td><td>A unique identifier for the zone.</td></tr></tbody></table></div>
+<p>**Success Response: Status Code <code>200</code>**</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;message&quot;: &quot;Area list fetched.&quot;,
+  &quot;type&quot;: &quot;success&quot;,
+  &quot;code&quot;: 200,
+  &quot;data&quot;: {
+    &quot;data&quot;: [
+      {
+        &quot;area_id&quot;: 37,
+        &quot;area_name&quot;: &quot; Bonolota&quot;,
+        &quot;home_delivery_available&quot;: true,
+        &quot;pickup_available&quot;: true
+      },
+      {
+        &quot;area_id&quot;: 3,
+        &quot;area_name&quot;: &quot; Road 03&quot;,
+        &quot;home_delivery_available&quot;: true,
+        &quot;pickup_available&quot;: true
+      },
+      {
+        &quot;area_id&quot;: 4,
+        &quot;area_name&quot;: &quot; Road 04&quot;,
+        &quot;home_delivery_available&quot;: true,
+        &quot;pickup_available&quot;: true
+      }
+    ]
+  }
+}</code></pre></div>
+<p><strong>Response Data</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Field name</th><th>Field type</th><th>Optional</th><th>Description</th></tr></thead><tbody><tr><td><code>area_id</code></td><td>integer</td><td>No</td><td>A unique identifier for the area.</td></tr><tr><td><code>area_name</code></td><td>string</td><td>No</td><td>Formal area name.</td></tr><tr><td><code>home_delivery_available</code></td><td>boolean</td><td>No</td><td>Shows if home delivery is available or not.</td></tr><tr><td><code>pickup_available</code></td><td>boolean</td><td>No</td><td>Shows if pickup is available or not.</td></tr></tbody></table></div>
+<hr>
+<h3 id="10-price-calculation-api">10. Price Calculation API</h3>
+<ul>
+<li><strong>Method:</strong> <code>POST</code></li>
+<li><strong>Endpoint:</strong> <code>/aladdin/api/v1/merchant/price-plan</code></li>
+<li><strong>Description:</strong> To calculate the price of the order, use this POST API.</li>
+</ul>
+<p><strong>Sample Request (cURL)</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">curl --location '{{base_url}}/aladdin/api/v1/merchant/price-plan' \
+  --header 'Content-Type: application/json; charset=UTF-8' \
+  --header 'Authorization: Bearer {{issue_token}}' \
+  --data '{
+   &quot;store_id&quot;: &quot;{{merchant_store_id}}&quot;,
+   &quot;item_type&quot;: 2,
+   &quot;delivery_type&quot;: 48,
+   &quot;item_weight&quot;: 0.5,
+   &quot;recipient_city&quot;: {{city_id}},
+   &quot;recipient_zone&quot;: {{zone_id}}
+  }'</code></pre></div>
+<p><strong>Request Parameters</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Field name</th><th>Field type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>store_id</code></td><td>integer</td><td>Yes</td><td><code>store_id</code> is provided by the merchant and not changeable. Sets the pickup location of the order according to the store.</td></tr><tr><td><code>item_type</code></td><td>integer</td><td>Yes</td><td><code>1</code> for Document, <code>2</code> for Parcel.</td></tr><tr><td><code>delivery_type</code></td><td>integer</td><td>Yes</td><td><code>48</code> for Normal Delivery, <code>12</code> for On Demand Delivery.</td></tr><tr><td><code>item_weight</code></td><td>float</td><td>Yes</td><td>Minimum <code>0.5</code> KG to Maximum <code>10</code> kg. Weight of your parcel in kg.</td></tr><tr><td><code>recipient_city</code></td><td>integer</td><td>Yes</td><td>Parcel receiver's <code>city_id</code>.</td></tr><tr><td><code>recipient_zone</code></td><td>integer</td><td>Yes</td><td>Parcel receiver's <code>zone_id</code>.</td></tr></tbody></table></div>
+<p>**Success Response: Status Code <code>200</code>**</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;message&quot;: &quot;price&quot;,
+  &quot;type&quot;: &quot;success&quot;,
+  &quot;code&quot;: 200,
+  &quot;data&quot;: {
+    &quot;price&quot;: 80,
+    &quot;discount&quot;: 0,
+    &quot;promo_discount&quot;: 0,
+    &quot;plan_id&quot;: 69,
+    &quot;cod_enabled&quot;: 1,
+    &quot;cod_percentage&quot;: 0.01,
+    &quot;additional_charge&quot;: 0,
+    &quot;final_price&quot;: 80
+  }
+}</code></pre></div>
+<p><strong>Response Data</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Field name</th><th>Field type</th><th>Optional</th><th>Description</th></tr></thead><tbody><tr><td><code>price</code></td><td>integer</td><td>No</td><td>Calculated price for given item.</td></tr><tr><td><code>discount</code></td><td>integer</td><td>No</td><td>Discount for the given item.</td></tr><tr><td><code>promo_discount</code></td><td>integer</td><td>No</td><td>Promo discount for the given item.</td></tr><tr><td><code>plan_id</code></td><td>integer</td><td>No</td><td>Price plan id for the given item.</td></tr><tr><td><code>cod_percentage</code></td><td>float</td><td>No</td><td>Cash on delivery percentage.</td></tr><tr><td><code>additional_charge</code></td><td>integer</td><td>No</td><td>Any additional charge for the given item.</td></tr><tr><td><code>final_price</code></td><td>number</td><td>No</td><td>Final price for the given item.</td></tr></tbody></table></div>
+<hr>
+<h3 id="11-get-merchant-store-info">11. Get Merchant Store Info</h3>
+<ul>
+<li><strong>Method:</strong> <code>GET</code></li>
+<li><strong>Endpoint:</strong> <code>/aladdin/api/v1/stores</code></li>
+<li><strong>Description:</strong> Get a summary of your current stores.</li>
+</ul>
+<p><strong>Sample Request (cURL)</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-bash">curl --location '{{base_url}}/aladdin/api/v1/stores' \
+  --header 'Content-Type: application/json; charset=UTF-8' \
+  --header 'Authorization: Bearer {{access_token}}' \
+  --data ''</code></pre></div>
+<p>**Success Response: Status Code <code>200</code>**</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;message&quot;: &quot;Store list fetched.&quot;,
+  &quot;type&quot;: &quot;success&quot;,
+  &quot;code&quot;: 200,
+  &quot;data&quot;: {
+    &quot;data&quot;: [
+      {
+        &quot;store_id&quot;: &quot;{{merchant_store_id}}&quot;,
+        &quot;store_name&quot;: &quot;{{merchant_store_name}}&quot;,
+        &quot;store_address&quot;: &quot;House 123, Road 4, Sector 10, Uttara, Dhaka-1230, Bangladesh&quot;,
+        &quot;is_active&quot;: 1,
+        &quot;city_id&quot;: &quot;{{city_id}}&quot;,
+        &quot;zone_id&quot;: &quot;{{zone_id}}&quot;,
+        &quot;hub_id&quot;: &quot;{{hub_id}}&quot;,
+        &quot;is_default_store&quot;: false,
+        &quot;is_default_return_store&quot;: false
+      }
+    ],
+    &quot;total&quot;: 1,
+    &quot;current_page&quot;: 1,
+    &quot;per_page&quot;: 1000,
+    &quot;total_in_page&quot;: 1,
+    &quot;last_page&quot;: 1,
+    &quot;path&quot;: &quot;{{base_url}}/aladdin/api/v1/stores&quot;,
+    &quot;to&quot;: 1,
+    &quot;from&quot;: 1,
+    &quot;last_page_url&quot;: &quot;{{base_url}}/aladdin/api/v1/stores?page=1&quot;,
+    &quot;first_page_url&quot;: &quot;{{base_url}}/aladdin/api/v1/stores?page=1&quot;
+  }
+}</code></pre></div>
+<p><strong>Response Data</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Field name</th><th>Field type</th><th>Optional</th><th>Description</th></tr></thead><tbody><tr><td><code>store_id</code></td><td>integer</td><td>No</td><td>A unique identifier for the store.</td></tr><tr><td><code>store_name</code></td><td>string</td><td>Yes</td><td>The name of the store.</td></tr><tr><td><code>store_address</code></td><td>string</td><td>No</td><td>Address of the store.</td></tr><tr><td><code>is_active</code></td><td>integer</td><td>No</td><td><code>1</code> for active store &amp; <code>0</code> for deactivated store.</td></tr><tr><td><code>city_id</code></td><td>integer</td><td>No</td><td>The city id of the store.</td></tr><tr><td><code>zone_id</code></td><td>integer</td><td>No</td><td>The zone id of the store.</td></tr><tr><td><code>hub_id</code></td><td>integer</td><td>No</td><td>The hub ID within which the store is located.</td></tr><tr><td><code>is_default_store</code></td><td>integer</td><td>No</td><td><code>1</code> (or truthy) if the store is <code>default_store</code>, otherwise <code>0</code> (or <code>false</code>).</td></tr><tr><td><code>is_default_return_store</code></td><td>integer</td><td>No</td><td><code>1</code> (or truthy) if the store is <code>default_return_store</code>, otherwise <code>0</code> (or <code>false</code>).</td></tr></tbody></table></div>
+<hr>
+<h2 id="webhook-integration">Webhook Integration</h2>
+<h3 id="setup--verification-requirements">Setup &amp; Verification Requirements</h3>
+<p>You can integrate a webhook for status updates of individual deliveries by providing a <strong>Callback URL</strong> and <strong>Webhook secret</strong>, where you will receive a <code>POST</code> request containing event details.</p>
+<p>During initial webhook integration verification, your endpoint must satisfy all of the following:</p>
+<ul>
+<li>Your URL should be reachable.</li>
+<li>Your URL should be resolved within 3 redirections.</li>
+<li>If using HTTPS, your SSL certificate should be valid.</li>
+<li>Your URL should respond within 10 seconds.</li>
+<li>Your URL should return status code <code>202</code> for the integration verification event.</li>
+<li>Your URL should return a response with header <code>X-Pathao-Merchant-Webhook-Integration-Secret</code>.</li>
+<li>The header <code>X-Pathao-Merchant-Webhook-Integration-Secret</code> value should be <strong>exact</strong>: <code>f3992ecc-59da-4cbe-a049-a13da2018d51</code>.</li>
+</ul>
+<p><strong>Integration Verification Request Body</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;event&quot;: &quot;webhook_integration&quot;
+}</code></pre></div>
+<h3 id="webhook-configuration-form-fields">Webhook Configuration Form Fields</h3>
+<p>In the Merchant Panel under <strong>Developer's API → Webhook Integration</strong>:</p>
+<ul>
+<li><strong>Callback URL</strong> (<code>url</code> input, placeholder: <code>https://example.com/status-update</code>)</li>
+<li><strong>Secret</strong> (<code>text</code> input, placeholder: <code>enter your webhook secret</code>)</li>
+<li><strong>Events</strong> (<code>Select All</code> checkbox + checkboxes for the 24 events below)</li>
+<li><strong>Add Webhook</strong> button</li>
+</ul>
+<h3 id="webhook-headers">Webhook Headers</h3>
+<p>Headers sent by Pathao to your Callback URL on webhook deliveries:</p>
+<div class="table-wrap"><table><thead><tr><th>Header name</th><th>Header value</th></tr></thead><tbody><tr><td><code>X-PATHAO-Signature</code></td><td>Secret provided by you during integration.</td></tr><tr><td><code>Content-Type</code></td><td><code>application/json</code></td></tr></tbody></table></div>
+<h3 id="event-validation-rules">Event Validation Rules</h3>
+<p>Each of the 24 event sections in the dashboard includes a <strong>TEST</strong> tool (<code>Store</code> selector, <code>Merchant Order ID (Optional)</code> input, <code>TEST</code> button) that validates:</p>
+<ul>
+<li>Your URL should be reachable.</li>
+<li>Your URL should be resolved within 3 redirections.</li>
+<li>If using HTTPS, your SSL certificate should be valid.</li>
+<li>Your URL should respond within 10 seconds.</li>
+<li>Your URL should return a response with header <code>X-Pathao-Merchant-Webhook-Integration-Secret</code>.</li>
+<li>The header <code>X-Pathao-Merchant-Webhook-Integration-Secret</code> value should contain <code>f3992ecc-59da-4cbe-a049-a13da2018d51</code>.</li>
+</ul>
+<hr>
+<h3 id="webhook-events--sample-payloads-all-24-events">Webhook Events &amp; Sample Payloads (All 24 Events)</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Event Name</th><th><code>event</code> Slug</th></tr></thead><tbody><tr><td>1</td><td>Order Created</td><td><code>order.created</code></td></tr><tr><td>2</td><td>Order Updated</td><td><code>order.updated</code></td></tr><tr><td>3</td><td>Pickup Requested</td><td><code>order.pickup-requested</code></td></tr><tr><td>4</td><td>Assigned For Pickup</td><td><code>order.assigned-for-pickup</code></td></tr><tr><td>5</td><td>Pickup</td><td><code>order.picked</code></td></tr><tr><td>6</td><td>Pickup Failed</td><td><code>order.pickup-failed</code></td></tr><tr><td>7</td><td>Pickup Cancelled</td><td><code>order.pickup-cancelled</code></td></tr><tr><td>8</td><td>At the Sorting Hub</td><td><code>order.at-the-sorting-hub</code></td></tr><tr><td>9</td><td>In Transit</td><td><code>order.in-transit</code></td></tr><tr><td>10</td><td>Received at Last Mile Hub</td><td><code>order.received-at-last-mile-hub</code></td></tr><tr><td>11</td><td>Assigned for Delivery</td><td><code>order.assigned-for-delivery</code></td></tr><tr><td>12</td><td>Delivered</td><td><code>order.delivered</code></td></tr><tr><td>13</td><td>Partial Delivery</td><td><code>order.partial-delivery</code></td></tr><tr><td>14</td><td>Return</td><td><code>order.returned</code></td></tr><tr><td>15</td><td>Delivery Failed</td><td><code>order.delivery-failed</code></td></tr><tr><td>16</td><td>On Hold</td><td><code>order.on-hold</code></td></tr><tr><td>17</td><td>Payment Invoice</td><td><code>order.paid</code></td></tr><tr><td>18</td><td>Paid Return</td><td><code>order.paid-return</code></td></tr><tr><td>19</td><td>Exchange</td><td><code>order.exchanged</code></td></tr><tr><td>20</td><td>Store Created</td><td><code>store.created</code></td></tr><tr><td>21</td><td>Store Updated</td><td><code>store.updated</code></td></tr><tr><td>22</td><td>Return Id Created</td><td><code>order.return-id-created</code></td></tr><tr><td>23</td><td>Return In Transit</td><td><code>order.return-in-transit</code></td></tr><tr><td>24</td><td>Returned To Merchant</td><td><code>order.returned-to-merchant</code></td></tr></tbody></table></div>
+<h4 id="1-order-created-ordercreated">1. Order Created (<code>order.created</code>)</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;consignment_id&quot;: &quot;DL121224VS8TTJ&quot;,
+  &quot;merchant_order_id&quot;: &quot;TS-123&quot;,
+  &quot;updated_at&quot;: &quot;2024-12-27 23:49:43&quot;,
+  &quot;timestamp&quot;: &quot;2024-12-27T17:49:43+00:00&quot;,
+  &quot;store_id&quot;: 130820,
+  &quot;event&quot;: &quot;order.created&quot;,
+  &quot;delivery_fee&quot;: 83.46
+}</code></pre></div>
+<h4 id="2-order-updated-orderupdated">2. Order Updated (<code>order.updated</code>)</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;consignment_id&quot;: &quot;DL121224VS8TTJ&quot;,
+  &quot;merchant_order_id&quot;: &quot;TS-123&quot;,
+  &quot;updated_at&quot;: &quot;2024-12-27 23:50:16&quot;,
+  &quot;timestamp&quot;: &quot;2024-12-27T17:50:16+00:00&quot;,
+  &quot;store_id&quot;: 130820,
+  &quot;event&quot;: &quot;order.updated&quot;,
+  &quot;delivery_fee&quot;: 83.46
+}</code></pre></div>
+<h4 id="3-pickup-requested-orderpickup-requested">3. Pickup Requested (<code>order.pickup-requested</code>)</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;consignment_id&quot;: &quot;DL121224VS8TTJ&quot;,
+  &quot;merchant_order_id&quot;: &quot;TS-123&quot;,
+  &quot;updated_at&quot;: &quot;2024-12-27 23:50:32&quot;,
+  &quot;timestamp&quot;: &quot;2024-12-27T17:50:32+00:00&quot;,
+  &quot;store_id&quot;: 130820,
+  &quot;event&quot;: &quot;order.pickup-requested&quot;,
+  &quot;delivery_fee&quot;: 83.46
+}</code></pre></div>
+<h4 id="4-assigned-for-pickup-orderassigned-for-pickup">4. Assigned For Pickup (<code>order.assigned-for-pickup</code>)</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;consignment_id&quot;: &quot;DL121224VS8TTJ&quot;,
+  &quot;merchant_order_id&quot;: &quot;TS-123&quot;,
+  &quot;updated_at&quot;: &quot;2024-12-27 23:51:01&quot;,
+  &quot;timestamp&quot;: &quot;2024-12-27T17:51:01+00:00&quot;,
+  &quot;store_id&quot;: 130820,
+  &quot;event&quot;: &quot;order.assigned-for-pickup&quot;
+}</code></pre></div>
+<h4 id="5-pickup-orderpicked">5. Pickup (<code>order.picked</code>)</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;consignment_id&quot;: &quot;DL121224VS8TTJ&quot;,
+  &quot;merchant_order_id&quot;: &quot;TS-123&quot;,
+  &quot;updated_at&quot;: &quot;2024-12-27 23:51:17&quot;,
+  &quot;timestamp&quot;: &quot;2024-12-27T17:51:17+00:00&quot;,
+  &quot;store_id&quot;: 130820,
+  &quot;event&quot;: &quot;order.picked&quot;
+}</code></pre></div>
+<h4 id="6-pickup-failed-orderpickup-failed">6. Pickup Failed (<code>order.pickup-failed</code>)</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;consignment_id&quot;: &quot;DL121224VS8TTJ&quot;,
+  &quot;merchant_order_id&quot;: &quot;TS-123&quot;,
+  &quot;updated_at&quot;: &quot;2024-12-27 23:51:33&quot;,
+  &quot;timestamp&quot;: &quot;2024-12-27T17:51:33+00:00&quot;,
+  &quot;store_id&quot;: 130820,
+  &quot;event&quot;: &quot;order.pickup-failed&quot;
+}</code></pre></div>
+<h4 id="7-pickup-cancelled-orderpickup-cancelled">7. Pickup Cancelled (<code>order.pickup-cancelled</code>)</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;consignment_id&quot;: &quot;DL121224VS8TTJ&quot;,
+  &quot;merchant_order_id&quot;: &quot;TS-123&quot;,
+  &quot;updated_at&quot;: &quot;2024-12-27 23:51:49&quot;,
+  &quot;timestamp&quot;: &quot;2024-12-27T17:51:49+00:00&quot;,
+  &quot;store_id&quot;: 130820,
+  &quot;event&quot;: &quot;order.pickup-cancelled&quot;
+}</code></pre></div>
+<h4 id="8-at-the-sorting-hub-orderat-the-sorting-hub">8. At the Sorting Hub (<code>order.at-the-sorting-hub</code>)</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;consignment_id&quot;: &quot;DL121224VS8TTJ&quot;,
+  &quot;merchant_order_id&quot;: &quot;TS-123&quot;,
+  &quot;updated_at&quot;: &quot;2024-12-27 23:52:15&quot;,
+  &quot;timestamp&quot;: &quot;2024-12-27T17:52:15+00:00&quot;,
+  &quot;store_id&quot;: 130820,
+  &quot;event&quot;: &quot;order.at-the-sorting-hub&quot;,
+  &quot;delivery_fee&quot;: 83.46
+}</code></pre></div>
+<h4 id="9-in-transit-orderin-transit">9. In Transit (<code>order.in-transit</code>)</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;consignment_id&quot;: &quot;DL121224VS8TTJ&quot;,
+  &quot;merchant_order_id&quot;: &quot;TS-123&quot;,
+  &quot;updated_at&quot;: &quot;2024-12-27 23:52:32&quot;,
+  &quot;timestamp&quot;: &quot;2024-12-27T17:52:32+00:00&quot;,
+  &quot;store_id&quot;: 130820,
+  &quot;event&quot;: &quot;order.in-transit&quot;
+}</code></pre></div>
+<h4 id="10-received-at-last-mile-hub-orderreceived-at-last-mile-hub">10. Received at Last Mile Hub (<code>order.received-at-last-mile-hub</code>)</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;consignment_id&quot;: &quot;DL121224VS8TTJ&quot;,
+  &quot;merchant_order_id&quot;: &quot;TS-123&quot;,
+  &quot;updated_at&quot;: &quot;2024-12-27 23:52:48&quot;,
+  &quot;timestamp&quot;: &quot;2024-12-27T17:52:48+00:00&quot;,
+  &quot;store_id&quot;: 130820,
+  &quot;event&quot;: &quot;order.received-at-last-mile-hub&quot;
+}</code></pre></div>
+<h4 id="11-assigned-for-delivery-orderassigned-for-delivery">11. Assigned for Delivery (<code>order.assigned-for-delivery</code>)</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;consignment_id&quot;: &quot;DL121224VS8TTJ&quot;,
+  &quot;merchant_order_id&quot;: &quot;TS-123&quot;,
+  &quot;updated_at&quot;: &quot;2024-12-27 23:53:05&quot;,
+  &quot;timestamp&quot;: &quot;2024-12-27T17:53:05+00:00&quot;,
+  &quot;store_id&quot;: 130820,
+  &quot;event&quot;: &quot;order.assigned-for-delivery&quot;
+}</code></pre></div>
+<h4 id="12-delivered-orderdelivered">12. Delivered (<code>order.delivered</code>)</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;consignment_id&quot;: &quot;DL121224VS8TTJ&quot;,
+  &quot;merchant_order_id&quot;: &quot;TS-123&quot;,
+  &quot;updated_at&quot;: &quot;2024-12-27 23:53:23&quot;,
+  &quot;timestamp&quot;: &quot;2024-12-27T17:53:23+00:00&quot;,
+  &quot;store_id&quot;: 130820,
+  &quot;event&quot;: &quot;order.delivered&quot;,
+  &quot;collected_amount&quot;: 60
+}</code></pre></div>
+<h4 id="13-partial-delivery-orderpartial-delivery">13. Partial Delivery (<code>order.partial-delivery</code>)</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;consignment_id&quot;: &quot;DL121224VS8TTJ&quot;,
+  &quot;merchant_order_id&quot;: &quot;TS-123&quot;,
+  &quot;updated_at&quot;: &quot;2024-12-27 23:53:45&quot;,
+  &quot;timestamp&quot;: &quot;2024-12-27T17:53:45+00:00&quot;,
+  &quot;store_id&quot;: 130820,
+  &quot;event&quot;: &quot;order.partial-delivery&quot;,
+  &quot;collected_amount&quot;: 60,
+  &quot;reason&quot;: &quot;This field might not be present in some cases.&quot;
+}</code></pre></div>
+<h4 id="14-return-orderreturned">14. Return (<code>order.returned</code>)</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;consignment_id&quot;: &quot;DL121224VS8TTJ&quot;,
+  &quot;merchant_order_id&quot;: &quot;TS-123&quot;,
+  &quot;updated_at&quot;: &quot;2024-12-27 23:54:02&quot;,
+  &quot;timestamp&quot;: &quot;2024-12-27T17:54:02+00:00&quot;,
+  &quot;store_id&quot;: 130820,
+  &quot;event&quot;: &quot;order.returned&quot;,
+  &quot;reason&quot;: &quot;This field might not be present in some cases.&quot;
+}</code></pre></div>
+<h4 id="15-delivery-failed-orderdelivery-failed">15. Delivery Failed (<code>order.delivery-failed</code>)</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;consignment_id&quot;: &quot;DL121224VS8TTJ&quot;,
+  &quot;merchant_order_id&quot;: &quot;TS-123&quot;,
+  &quot;updated_at&quot;: &quot;2024-12-27 23:54:21&quot;,
+  &quot;timestamp&quot;: &quot;2024-12-27T17:54:21+00:00&quot;,
+  &quot;store_id&quot;: 130820,
+  &quot;event&quot;: &quot;order.delivery-failed&quot;,
+  &quot;reason&quot;: &quot;This field might not be present in some cases.&quot;
+}</code></pre></div>
+<h4 id="16-on-hold-orderon-hold">16. On Hold (<code>order.on-hold</code>)</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;consignment_id&quot;: &quot;DL121224VS8TTJ&quot;,
+  &quot;merchant_order_id&quot;: &quot;TS-123&quot;,
+  &quot;updated_at&quot;: &quot;2024-12-27 23:54:46&quot;,
+  &quot;timestamp&quot;: &quot;2024-12-27T17:54:46+00:00&quot;,
+  &quot;store_id&quot;: 130820,
+  &quot;event&quot;: &quot;order.on-hold&quot;,
+  &quot;reason&quot;: &quot;This field might not be present in some cases.&quot;
+}</code></pre></div>
+<h4 id="17-payment-invoice-orderpaid">17. Payment Invoice (<code>order.paid</code>)</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;consignment_id&quot;: &quot;DL121224VS8TTJ&quot;,
+  &quot;merchant_order_id&quot;: &quot;TS-123&quot;,
+  &quot;updated_at&quot;: &quot;2024-12-27 23:55:01&quot;,
+  &quot;timestamp&quot;: &quot;2024-12-27T17:55:01+00:00&quot;,
+  &quot;store_id&quot;: 130820,
+  &quot;event&quot;: &quot;order.paid&quot;,
+  &quot;invoice_id&quot;: &quot;121224IBW19790&quot;
+}</code></pre></div>
+<h4 id="18-paid-return-orderpaid-return">18. Paid Return (<code>order.paid-return</code>)</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;consignment_id&quot;: &quot;DL121224VS8TTJ&quot;,
+  &quot;merchant_order_id&quot;: &quot;TS-123&quot;,
+  &quot;updated_at&quot;: &quot;2024-12-27 23:55:17&quot;,
+  &quot;timestamp&quot;: &quot;2024-12-27T17:55:17+00:00&quot;,
+  &quot;store_id&quot;: 130820,
+  &quot;event&quot;: &quot;order.paid-return&quot;,
+  &quot;collected_amount&quot;: 60,
+  &quot;reason&quot;: &quot;This field might not be present in some cases.&quot;
+}</code></pre></div>
+<h4 id="19-exchange-orderexchanged">19. Exchange (<code>order.exchanged</code>)</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;consignment_id&quot;: &quot;DL121224VS8TTJ&quot;,
+  &quot;merchant_order_id&quot;: &quot;TS-123&quot;,
+  &quot;updated_at&quot;: &quot;2024-12-27 23:55:34&quot;,
+  &quot;timestamp&quot;: &quot;2024-12-27T17:55:34+00:00&quot;,
+  &quot;store_id&quot;: 130820,
+  &quot;event&quot;: &quot;order.exchanged&quot;,
+  &quot;reason&quot;: &quot;This field might not be present in some cases.&quot;,
+  &quot;collected_amount&quot;: 60
+}</code></pre></div>
+<h4 id="20-store-created-storecreated">20. Store Created (<code>store.created</code>)</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;store_id&quot;: 1,
+  &quot;store_name&quot;: &quot;Test Store&quot;,
+  &quot;store_address&quot;: &quot;Test store address&quot;,
+  &quot;is_active&quot;: 1,
+  &quot;event&quot;: &quot;store.created&quot;,
+  &quot;updated_at&quot;: &quot;2024-12-27 23:55:34&quot;,
+  &quot;timestamp&quot;: &quot;2024-12-27T17:55:34+00:00&quot;
+}</code></pre></div>
+<h4 id="21-store-updated-storeupdated">21. Store Updated (<code>store.updated</code>)</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;store_id&quot;: 1,
+  &quot;store_name&quot;: &quot;Test Store&quot;,
+  &quot;store_address&quot;: &quot;Test store address&quot;,
+  &quot;is_active&quot;: 1,
+  &quot;event&quot;: &quot;store.updated&quot;,
+  &quot;updated_at&quot;: &quot;2024-12-27 23:55:34&quot;,
+  &quot;timestamp&quot;: &quot;2024-12-27T17:55:34+00:00&quot;
+}</code></pre></div>
+<h4 id="22-return-id-created-orderreturn-id-created">22. Return Id Created (<code>order.return-id-created</code>)</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;event&quot;: &quot;order.return-id-created&quot;,
+  &quot;consignment_id&quot;: &quot;DL121224VS8TTJ&quot;,
+  &quot;return_consignment_id&quot;: &quot;RL121224VS8TTJ&quot;,
+  &quot;merchant_order_id&quot;: &quot;TS-123&quot;,
+  &quot;store_id&quot;: 130820,
+  &quot;collected_amount&quot;: 60,
+  &quot;return_type&quot;: &quot;return|paid-return|exchange|partial-delivery&quot;,
+  &quot;reason&quot;: &quot;This field might not be present in some cases.&quot;,
+  &quot;updated_at&quot;: &quot;2024-12-27 23:55:34&quot;,
+  &quot;timestamp&quot;: &quot;2024-12-27T17:55:34+00:00&quot;
+}</code></pre></div>
+<h4 id="23-return-in-transit-orderreturn-in-transit">23. Return In Transit (<code>order.return-in-transit</code>)</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;event&quot;: &quot;order.return-in-transit&quot;,
+  &quot;consignment_id&quot;: &quot;DL121224VS8TTJ&quot;,
+  &quot;return_consignment_id&quot;: &quot;RL121224VS8TTJ&quot;,
+  &quot;merchant_order_id&quot;: &quot;TS-123&quot;,
+  &quot;store_id&quot;: 130820,
+  &quot;collected_amount&quot;: 60,
+  &quot;return_type&quot;: &quot;return|paid-return|exchange|partial-delivery&quot;,
+  &quot;reason&quot;: &quot;This field might not be present in some cases.&quot;,
+  &quot;updated_at&quot;: &quot;2024-12-27 23:55:34&quot;,
+  &quot;timestamp&quot;: &quot;2024-12-27T17:55:34+00:00&quot;
+}</code></pre></div>
+<h4 id="24-returned-to-merchant-orderreturned-to-merchant">24. Returned To Merchant (<code>order.returned-to-merchant</code>)</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code class="language-json">{
+  &quot;event&quot;: &quot;order.returned-to-merchant&quot;,
+  &quot;consignment_id&quot;: &quot;DL121224VS8TTJ&quot;,
+  &quot;return_consignment_id&quot;: &quot;RL121224VS8TTJ&quot;,
+  &quot;merchant_order_id&quot;: &quot;TS-123&quot;,
+  &quot;store_id&quot;: 130820,
+  &quot;collected_amount&quot;: 60,
+  &quot;return_type&quot;: &quot;return|paid-return|exchange|partial-delivery&quot;,
+  &quot;reason&quot;: &quot;This field might not be present in some cases.&quot;,
+  &quot;updated_at&quot;: &quot;2024-12-27 23:55:34&quot;,
+  &quot;timestamp&quot;: &quot;2024-12-27T17:55:34+00:00&quot;
+}</code></pre></div>
+<hr>
+<h2 id="plugins-and-tools">Plugins and Tools</h2>
+<ul>
+<li><strong>WordPress / WooCommerce Plugin:</strong> <a href="https://github.com/pathao-eng/courier-woocommerce-plugin" target="_blank" rel="noopener noreferrer">https://github.com/pathao-eng/courier-woocommerce-plugin</a></li>
+<li><strong>Shopify Plugin:</strong> <a href="https://apps.shopify.com/pathao-courier" target="_blank" rel="noopener noreferrer">https://apps.shopify.com/pathao-courier</a></li>
+</ul>
+    </main>
+  </div>
+
+  <script>
+    function copyCode(btn) {
+      const code = btn.closest('.code-block').querySelector('code').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => (btn.textContent = orig), 1400);
+      });
+    }
+    async function copyAllMarkdown() {
+      const btn = document.getElementById('copyAllBtn');
+      const orig = btn.textContent;
+      try {
+        const res = await fetch('./pathao-courier-developer-api.md');
+        const txt = await res.text();
+        await navigator.clipboard.writeText(txt);
+        btn.textContent = 'Copied Full MD!';
+      } catch {
+        btn.textContent = 'Open Raw .md instead';
+      }
+      setTimeout(() => (btn.textContent = orig), 1800);
+    }
+    function toggleTheme() {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch {}
+    }
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    } catch {}
+  </script>
+</body>
+</html>
